@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 2 API - Express.js</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .subtitle {
+      color: #666;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section-title {
+      color: #667eea;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+    .endpoint {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    .method {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 12px;
+      margin-right: 10px;
+      color: white;
+    }
+    .get {
+      background-color: #61affe;
+    }
+    .post {
+      background-color: #49cc90;
+    }
+    .path {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .description {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .test-form {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #764ba2;
+    }
+    .response {
+      background: #e8f4f8;
+      border: 1px solid #b3d9e3;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      display: none;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .response.show {
+      display: block;
+    }
+    .response pre {
+      margin: 0;
+      color: #333;
+      font-size: 13px;
+    }
+    .footer {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Week 2 API</h1>
+    <p class="subtitle">Express.js Application</p>
+
+    <!-- Welcome Section -->
+    <div class="section">
+      <div class="section-title">Welcome Endpoint</div>
+      <div class="endpoint">
+        <div class="method get">GET</div>
+        <div class="path">/</div>
+        <div class="description">Get the API welcome message</div>
+      </div>
+    </div>
+
+    <!-- User Endpoints -->
+    <div class="section">
+      <div class="section-title">User Endpoints</div>
+
+      <!-- POST /user -->
+      <div class="endpoint">
+        <div class="method post">POST</div>
+        <div class="path">/user</div>
+        <div class="description">Create a new user. Required fields: name, email</div>
+      </div>
+
+      <div class="test-form">
+        <h3 style="margin-bottom: 15px; color: #333;">Test POST /user</h3>
+        <div class="form-group">
+          <label for="userName">Name:</label>
+          <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email:</label>
+          <input type="email" id="userEmail" placeholder="Enter your email">
+        </div>
+        <button onclick="testPostUser()">Send Request</button>
+        <div class="response" id="postResponse">
+          <strong>Response:</strong>
+          <pre id="postResponseText"></pre>
+        </div>
+      </div>
+
+      <!-- GET /user/:id -->
+      <div class="endpoint">
+        <div class="method get">GET</div>
+        <div class="path">/user/:id</div>
+        <div class="description">Get user profile by ID</div>
+      </div>
+
+      <div class="test-form">
+        <h3 style="margin-bottom: 15px; color: #333;">Test GET /user/:id</h3>
+        <div class="form-group">
+          <label for="userId">User ID:</label>
+          <input type="text" id="userId" placeholder="Enter user ID">
+        </div>
+        <button onclick="testGetUser()">Send Request</button>
+        <div class="response" id="getResponse">
+          <strong>Response:</strong>
+          <pre id="getResponseText"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💡 Use curl or Postman to test all endpoints</p>
+      <p>Example: curl http://localhost:3000/</p>
+    </div>
+  </div>
+
+  <script>
+    function testPostUser() {
+      const name = document.getElementById('userName').value;
+      const email = document.getElementById('userEmail').value;
+
+      if (!name || !email) {
+        showResponse('postResponse', { error: 'Please fill in all fields' });
+        return;
+      }
+
+      fetch('/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      })
+        .then(res => res.json())
+        .then(data => showResponse('postResponse', data))
+        .catch(err => showResponse('postResponse', { error: err.message }));
+    }
+
+    function testGetUser() {
+      const id = document.getElementById('userId').value;
+
+      if (!id) {
+        showResponse('getResponse', { error: 'Please enter a user ID' });
+        return;
+      }
+
+      fetch(`/user/${id}`)
+        .then(res => res.json())
+        .then(data => showResponse('getResponse', data))
+        .catch(err => showResponse('getResponse', { error: err.message }));
+    }
+
+    function showResponse(elementId, data) {
+      const responseDiv = document.getElementById(elementId);
+      const responseText = document.getElementById(elementId === 'postResponse' ? 'postResponseText' : 'getResponseText');
+      responseText.textContent = JSON.stringify(data, null, 2);
+      responseDiv.classList.add('show');
+    }
+  </script>
+</body>
+</html>
