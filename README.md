@@ -7,5 +7,3 @@ A simple hello world project.
 ```
 hello, world
 ```
-
-console.log('hello, world')
